@@ -2708,27 +2708,31 @@ section[id] {
 
 @media (max-width: 900px) {
   .site-header {
-    padding: 6px 0;
+    padding: 4px 0;
   }
   .site-header .container.nav {
     position: relative;
-    padding-inline: 10px;
+    padding-inline: 8px;
     margin: 0;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    min-height: 48px;
   }
   .brand {
     display: inline-flex;
     align-items: center;
     position: static;
-    margin: 0;
-    padding: 0;
+    margin: 0 !important;
+    padding: 0 !important;
   }
   .brand img {
-    height: 38px;
-    width: auto;
+    height: 48px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
   }
   .brand-name {
     display: block !important;
@@ -2744,6 +2748,68 @@ section[id] {
     white-space: nowrap;
     text-align: center;
     pointer-events: auto;
+  }
+  /* Section Head in Mobile: Shop by Silhouette in 1 line, Title & Explore All in 1 line with reduced size/weight */
+  .section-head {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+  .section-head > div:first-child {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+  .section-head .eyebrow {
+    font-size: 9px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.08em !important;
+    margin-bottom: 2px !important;
+    white-space: nowrap !important;
+    display: block !important;
+    text-transform: uppercase !important;
+    line-height: 1.2 !important;
+  }
+  .section-head .section-title {
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    line-height: 1.15 !important;
+    margin-top: 1px !important;
+    margin-bottom: 0 !important;
+    white-space: nowrap !important;
+    letter-spacing: -0.01em !important;
+  }
+  .section-head .section-title em {
+    font-weight: 400 !important;
+    font-style: italic !important;
+  }
+  .section-head .link-arrow {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    font-size: 10.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.04em !important;
+    margin-bottom: 2px !important;
+    padding: 2px 7px !important;
+    background: rgba(255, 255, 255, 0.45) !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(136, 14, 79, 0.18) !important;
+    gap: 4px !important;
+  }
+  .section-head .link-arrow i,
+  .section-head .link-arrow svg {
+    font-size: 8.5px !important;
+    width: 9px !important;
+    height: 9px !important;
+  }
+  .footer-brand img {
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    height: 54px !important;
   }
   .nav-links,
   .nav-cta .btn {
