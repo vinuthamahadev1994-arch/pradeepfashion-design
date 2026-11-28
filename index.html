@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/bootstrap.css">
 <link rel="stylesheet" href="css/fontawesome.css">
-<link rel="stylesheet" href="css/carousel.css?v=7">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/carousel.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=8">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -32,7 +32,7 @@
 </div>
 <header class="site-header">
   <div class="container nav">
-    <a class="brand" href="index.html" aria-label="Pradeep Fashion home"><img src="assets/img/logo.png" alt="Pradeep Fashion" width="60" height="56"></a>
+    <a class="brand" href="index.html" aria-label="Pradeep Fashion home"><img src="assets/img/logo.png" alt="Pradeep Fashion" width="60" height="56"><span class="brand-name">Pradeep Fashions</span></a>
     <!-- <nav class="nav-links" aria-label="Main">
       <a href="collections.html">Collections</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a>
     </nav> -->
@@ -90,7 +90,7 @@
   </div>
   <div class="container hero-inner">
     <span class="eyebrow">Since 1996 · Heritage · Luxury</span>
-    <h1>Elegance in <em>every thread</em></h1>
+    <h1>Elegance in <br><em>every thread</em></h1>
     <p class="lead">Vibrant Indian ethnic wear from Chickpet, Bengaluru — thoughtfully chosen fabrics, fine detailing and festive-ready fits.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="collections.html">Shop Collection <i class="fa-solid fa-arrow-right ms-1"></i></a>
@@ -179,12 +179,36 @@
 
 <div class="strip theme-light">
   <div class="container">
-    <ul>
-      <li><i class="fa-solid fa-award icon"></i> Trusted since 1996</li>
-      <li><i class="fa-solid fa-boxes-stacked icon"></i> Wholesale &amp; retail</li>
-      <li><i class="fa-solid fa-earth-asia icon"></i> Shipping to 50+ countries</li>
-      <li><i class="fa-brands fa-whatsapp icon"></i> Order on WhatsApp</li>
-    </ul>
+    <div class="strip-grid">
+      <div class="strip-item">
+        <span class="strip-ico"><i class="fa-solid fa-award"></i></span>
+        <div class="strip-info">
+          <strong>Trusted Since 1996</strong>
+          <span>28+ Years Heritage</span>
+        </div>
+      </div>
+      <div class="strip-item">
+        <span class="strip-ico"><i class="fa-solid fa-boxes-stacked"></i></span>
+        <div class="strip-info">
+          <strong>Wholesale &amp; Retail</strong>
+          <span>Direct Bengaluru Pricing</span>
+        </div>
+      </div>
+      <div class="strip-item">
+        <span class="strip-ico"><i class="fa-solid fa-earth-asia"></i></span>
+        <div class="strip-info">
+          <strong>Global Delivery</strong>
+          <span>Shipping to 50+ Countries</span>
+        </div>
+      </div>
+      <div class="strip-item">
+        <span class="strip-ico"><i class="fa-brands fa-whatsapp"></i></span>
+        <div class="strip-info">
+          <strong>Order on WhatsApp</strong>
+          <span>Direct Stylist Support</span>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -199,49 +223,61 @@
     </div>
     <div class="silhouette-grid">
       <a class="silhouette-card tilt-3d" href="collections.html?cat=Kurta%20Sets">
-        <img src="assets/img/products/mustard-mirror-kurta.jpg" alt="Candid Mirror-Work Kurta Set" loading="lazy">
-        <div class="silhouette-overlay">
+        <div class="silhouette-media">
+          <img src="assets/img/products/mustard-mirror-kurta.jpg" alt="Candid Mirror-Work Kurta Set" loading="lazy">
           <span class="silhouette-pill"><i class="fa-solid fa-sparkles me-1"></i> Bestseller</span>
+        </div>
+        <div class="silhouette-info">
           <h3>Kurta Sets</h3>
           <p><span>Mirror-work &amp; Silk</span><i class="fa-solid fa-arrow-right"></i></p>
         </div>
       </a>
       <a class="silhouette-card tilt-3d" href="collections.html?cat=Salwar%20Suits">
-        <img src="assets/img/products/white-chikankari-peach.jpg" alt="Chikankari & Organza Side Profile" loading="lazy">
-        <div class="silhouette-overlay">
+        <div class="silhouette-media">
+          <img src="assets/img/products/white-chikankari-peach.jpg" alt="Chikankari & Organza Side Profile" loading="lazy">
           <span class="silhouette-pill"><i class="fa-solid fa-gem me-1"></i> Signature</span>
+        </div>
+        <div class="silhouette-info">
           <h3>Salwar Suits</h3>
           <p><span>Chikankari &amp; Organza</span><i class="fa-solid fa-arrow-right"></i></p>
         </div>
       </a>
       <a class="silhouette-card tilt-3d" href="collections.html?cat=Festive%20%26%20Silk">
-        <img src="assets/img/products/black-bandhani-suit.jpg" alt="Royal Bandhani Silk Pose" loading="lazy">
-        <div class="silhouette-overlay">
+        <div class="silhouette-media">
+          <img src="assets/img/products/black-bandhani-suit.jpg" alt="Royal Bandhani Silk Pose" loading="lazy">
           <span class="silhouette-pill"><i class="fa-solid fa-crown me-1"></i> Festive</span>
+        </div>
+        <div class="silhouette-info">
           <h3>Festive &amp; Silk</h3>
           <p><span>Bandhani &amp; Brocade</span><i class="fa-solid fa-arrow-right"></i></p>
         </div>
       </a>
       <a class="silhouette-card tilt-3d" href="collections.html?cat=Anarkali%20Suits">
-        <img src="assets/img/products/anarkali-suit.jpg" alt="Flared Anarkali Suit" loading="lazy">
-        <div class="silhouette-overlay">
+        <div class="silhouette-media">
+          <img src="assets/img/products/anarkali-suit.jpg" alt="Flared Anarkali Suit" loading="lazy">
           <span class="silhouette-pill"><i class="fa-solid fa-wand-magic-sparkles me-1"></i> Royal</span>
+        </div>
+        <div class="silhouette-info">
           <h3>Anarkali Suits</h3>
           <p><span>Flared &amp; Bridal</span><i class="fa-solid fa-arrow-right"></i></p>
         </div>
       </a>
       <a class="silhouette-card tilt-3d" href="collections.html?cat=Kurta%20Sets">
-        <img src="assets/img/products/mustard-banarasi-dupatta.jpg" alt="Banarasi Dupatta Duo" loading="lazy">
-        <div class="silhouette-overlay">
+        <div class="silhouette-media">
+          <img src="assets/img/products/mustard-banarasi-dupatta.jpg" alt="Banarasi Dupatta Duo" loading="lazy">
           <span class="silhouette-pill"><i class="fa-solid fa-star me-1"></i> Handloom</span>
+        </div>
+        <div class="silhouette-info">
           <h3>Banarasi Edit</h3>
           <p><span>Woven Silk Dupattas</span><i class="fa-solid fa-arrow-right"></i></p>
         </div>
       </a>
       <a class="silhouette-card tilt-3d" href="gallery.html">
-        <img src="assets/img/dressmaterial/image12.jpeg" alt="Artisanal Embroidered Dress Material" loading="lazy">
-        <div class="silhouette-overlay">
+        <div class="silhouette-media">
+          <img src="assets/img/dressmaterial/image12.jpeg" alt="Artisanal Embroidered Dress Material" loading="lazy">
           <span class="silhouette-pill"><i class="fa-regular fa-images me-1"></i> Wholesale</span>
+        </div>
+        <div class="silhouette-info">
           <h3>Dress Materials</h3>
           <p><span>Fancy Fabrics &amp; Lookbook</span><i class="fa-solid fa-arrow-right"></i></p>
         </div>
