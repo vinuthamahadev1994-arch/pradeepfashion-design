@@ -2805,11 +2805,16 @@ section[id] {
     width: 9px !important;
     height: 9px !important;
   }
+  /* Footer Logo in Mobile: White background like laptop view */
   .footer-brand img {
-    padding: 0 !important;
-    border: none !important;
-    background: transparent !important;
-    height: 54px !important;
+    height: 64px !important;
+    width: auto !important;
+    background: #FFFFFF !important;
+    border-radius: 12px !important;
+    padding: 6px 12px !important;
+    border: 1.5px solid var(--gold) !important;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4)) !important;
+    display: inline-block !important;
   }
   .nav-links,
   .nav-cta .btn {
@@ -2821,9 +2826,26 @@ section[id] {
   .topbar-right {
     display: none;
   }
+  .topbar {
+    font-size: 11px !important;
+    padding: 3px 0 !important;
+  }
   .topbar .container {
     justify-content: center;
     text-align: center;
+    min-height: 32px;
+  }
+  .topbar-sep {
+    display: none !important;
+  }
+  .topbar-location {
+    display: block !important;
+    white-space: nowrap !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #FFE4EC !important;
+    line-height: 1.25 !important;
+    margin-top: 1px !important;
   }
   .container {
     padding-inline: 10px;
