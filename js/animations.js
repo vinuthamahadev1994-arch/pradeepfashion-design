@@ -67,24 +67,13 @@
     });
   }
 
-  /* ---------- 2. GSAP ScrollTrigger Parallax & Image Reveals ---------- */
+  /* ---------- 2. GSAP ScrollTrigger Parallax (No delay on Hero; Section reveals handled by 1s IntersectionObserver in main.js) ---------- */
   function initGSAP() {
     if (prefersReduced || typeof window.gsap === "undefined") return;
     var gsap = window.gsap;
     var ScrollTrigger = window.ScrollTrigger;
-    if (ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-
-    // Subtle Hero Typography Entrance
-    var heroChildren = document.querySelectorAll(".hero-desktop .hero-inner > *");
-    if (heroChildren.length) {
-      gsap.fromTo(
-        heroChildren,
-        { y: 26, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.85, stagger: 0.1, ease: "power3.out", delay: 0.15, clearProps: "transform" }
-      );
-    }
-
     if (!ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
 
     // 3D Parallax on Desktop Hero Background
     var heroDesktop = document.querySelector(".hero-desktop");
@@ -108,9 +97,9 @@
     if (aboutPhoto && window.innerWidth >= 768) {
       gsap.fromTo(
         aboutPhoto,
-        { y: 24, rotateX: 3 },
+        { y: 20, rotateX: 2 },
         {
-          y: -24,
+          y: -20,
           rotateX: -2,
           ease: "none",
           scrollTrigger: {
@@ -137,47 +126,6 @@
         }
       });
     });
-
-    // Staggered Image & Card Reveal Animations on Scroll
-    var batchTargets = document.querySelectorAll(".gallery-item, .silhouette-card, .product-card");
-    if (batchTargets.length) {
-      // Only animate initially visible items; hidden filtered cards stay clean
-      var visibleTargets = Array.prototype.slice.call(batchTargets).filter(function (el) {
-        return !el.hidden;
-      });
-
-      gsap.set(visibleTargets, { opacity: 0, y: 24, scale: 0.96 });
-
-      ScrollTrigger.batch(visibleTargets, {
-        start: "top 92%",
-        once: true,
-        onEnter: function (batch) {
-          gsap.to(batch, {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.65,
-            stagger: 0.055,
-            ease: "power3.out",
-            clearProps: "transform,opacity"
-          });
-        }
-      });
-
-      // Ensure filtered cards on collections/home reveal cleanly if previously hidden
-      document.querySelectorAll(".chip[data-cat]").forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          setTimeout(function () {
-            document.querySelectorAll(".product-card:not([hidden])").forEach(function (card) {
-              if (parseFloat(getComputedStyle(card).opacity) < 0.9) {
-                gsap.to(card, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power2.out", clearProps: "transform,opacity" });
-              }
-            });
-            ScrollTrigger.refresh();
-          }, 40);
-        });
-      });
-    }
   }
 
   /* ---------- 3. Lightweight Three.js Hero 3D Silk-Motes Canvas ---------- */

@@ -3538,16 +3538,16 @@ section[id] {
   }
 }
 
-/* 2. Inner Page Hero Banner Images (All Pages: Collections, About, Contact, Gallery) */
+/* 2. Inner Page Hero Banner Images (All Pages: Collections, About, Contact, Gallery — Colorful Clarity) */
 .page-head.page-head--hero {
   position: relative;
   isolation: isolate;
   min-height: clamp(240px, 34vh, 340px);
   display: flex;
   align-items: center;
-  background-color: #271203;
+  background-color: #171A21;
   background-image:
-    linear-gradient(90deg, rgba(39, 18, 3, 0.86) 0%, rgba(69, 26, 3, 0.72) 48%, rgba(39, 18, 3, 0.35) 100%),
+    linear-gradient(90deg, rgba(18, 20, 28, 0.78) 0%, rgba(18, 20, 28, 0.48) 45%, rgba(18, 20, 28, 0.12) 100%),
     var(--page-hero-bg, url("../assets/img/banners/hero-collections.jpg"));
   background-size: cover;
   background-position: center;
@@ -3769,18 +3769,26 @@ section[id] {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 
 .product-info p::after {
-  content: "Enquire →";
+  content: "Enquire \00A0\2192";
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap !important;
+  flex-shrink: 0;
   font-size: 10.5px;
   font-weight: 700;
+  line-height: 1.2;
   color: #EA580C;
   background: #FEF3C7;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
   border: 1px solid rgba(234, 88, 12, 0.28);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
 /* 6. Redesigned About Pradeep Fashion Section (Flipped Alignment + 3D Value Cards + Arch Portrait) */
@@ -3944,31 +3952,72 @@ section[id] {
   border-top: 1px solid rgba(245, 158, 11, 0.25);
 }
 
+.review-author .review-avatar,
 .review-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
-  color: #FFFFFF;
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: 16px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%) !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-body) !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: 0 3px 8px rgba(234, 88, 12, 0.25);
 }
 
-.review-author strong {
+.review-author div strong {
   display: block;
   font-size: 13.5px;
   color: #271203;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
-.review-author span {
+.review-author div span {
   display: block;
   font-size: 11.5px;
   color: #9A3412;
+  line-height: 1.25;
+}
+
+/* 8. Global Instant Section Scroll Reveal (Zero Delay on Scroll) */
+.pf-preloader {
+  transition: opacity 0.2s ease, visibility 0.2s ease !important;
+}
+
+.js .pf-sec-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+  transition-delay: 0s !important;
+  will-change: opacity, transform;
+}
+
+.js .pf-sec-reveal.pf-sec-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0s !important;
+}
+
+.js .reveal {
+  transition-delay: 0s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .pf-sec-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* Responsive Refinements for New Layouts */
