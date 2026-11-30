@@ -62,22 +62,7 @@
     }
   });
 
-  /* ---------- Interactive 3D tilt on desktop ---------- */
-  var canTilt = window.matchMedia && window.matchMedia("(pointer: fine)").matches &&
-                !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  if (canTilt) {
-    $$(".tilt-3d, .cargo-card, .value-card, .stat, .info-card").forEach(function (card) {
-      card.addEventListener("mousemove", function (e) {
-        var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = "perspective(900px) translateY(-6px) rotateX(" + (-y * 7).toFixed(2) + "deg) rotateY(" + (x * 7).toFixed(2) + "deg)";
-      });
-      card.addEventListener("mouseleave", function () {
-        card.style.transform = "";
-      });
-    });
-  }
+  /* ---------- Interactive 3D tilt handled by js/animations.js ---------- */
 
   /* ---------- Product filtering (home + collections) ---------- */
   var grid = $("[data-product-grid]");

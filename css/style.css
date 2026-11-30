@@ -5,44 +5,48 @@
    ========================================================================== */
 
 :root {
-  /* Pink & White Luxury Palette (No Purple) */
-  --cream:         #FFF7FA;
-  --cream-soft:    #FCE4EC;
+  /* Yellow & Orange Luxury Couture Palette (Saffron · Marigold · Amber Gold) */
+  --cream:         #FFFDF7;
+  --cream-soft:    #FEF7E6;
   --paper:         #FFFFFF;
-  --paper-trans:   rgba(255, 255, 255, 0.96);
-  --blush:         #FCE4EC;
-  --blush-deep:    #F8BBD0;
-  --pink-medium:   #F4A7C5;
-  --ink:           #2A0817;
-  --ink-soft:      #4A122B;
-  --muted:         #6E2B48;
-  --muted-light:   #9C5272;
-  --line:          rgba(216, 27, 96, 0.22);
-  --line-light:    rgba(42, 8, 23, 0.08);
+  --paper-trans:   rgba(255, 253, 247, 0.78);
+  --blush:         #FFF7ED;
+  --blush-deep:    #FFEDD5;
+  --pink-medium:   #FDE68A;
+  --ink:           #271203;
+  --ink-soft:      #451A03;
+  --muted:         #78350F;
+  --muted-light:   #9A3412;
+  --line:          rgba(234, 88, 12, 0.22);
+  --line-light:    rgba(39, 18, 3, 0.08);
 
-  /* Signature Pink Tones */
-  --magenta:       #D81B60;
-  --magenta-dark:  #AD1457;
-  --magenta-vivid: #EC407A;
-  --magenta-glow:  rgba(216, 27, 96, 0.32);
-  --teal:          #D81B60;
-  --teal-dark:     #AD1457;
+  /* Signature Yellow-Orange & Saffron Tones */
+  --magenta:       #EA580C;
+  --magenta-dark:  #C2410C;
+  --magenta-vivid: #F97316;
+  --magenta-glow:  rgba(234, 88, 12, 0.28);
+  --teal:          #D97706;
+  --teal-dark:     #B45309;
   --marigold:      #F59E0B;
   --marigold-dark: #D97706;
-  --coral:         #F43F5E;
-  --royal:         #EC407A;
-  --emerald:       #10B981;
+  --coral:         #F97316;
+  --royal:         #EA580C;
+  --amethyst:      #B45309;
+  --emerald:       #16A34A;
 
-  /* Deep Rose & Berry Ink (Replaces Purple/Plum) */
-  --plum:          #C2185B;
-  --plum-deep:     #2A0817;
-  --plum-rich:     #880E4F;
+  /* Deep Amber & Bronze Ink */
+  --plum:          #D97706;
+  --plum-deep:     #271203;
+  --plum-rich:     #9A3412;
 
-  /* Saffron Gold */
-  --gold:          #E69A28;
-  --gold-light:    #FDE68A;
+  /* Saffron & Marigold Gold */
+  --gold:          #F59E0B;
+  --gold-light:    #FDE047;
   --gold-dark:     #B45309;
-  --gold-glow:     rgba(230, 154, 40, 0.30);
+  --gold-glow:     rgba(245, 158, 11, 0.32);
+
+  /* Yellow-Orange Silk Spectrum Gradient */
+  --logo-spectrum: linear-gradient(90deg, #FDE047 0%, #FBBF24 22%, #F59E0B 48%, #F97316 74%, #EA580C 100%);
 
   /* Typography */
   --font-head:     "Cormorant Garamond", "Playfair Display", Georgia, serif;
@@ -52,9 +56,9 @@
   --radius-sm:     8px;
   --radius:        14px;
   --radius-lg:     20px;
-  --shadow-sm:     0 4px 14px -3px rgba(35, 8, 30, 0.06);
-  --shadow:        0 10px 30px -10px rgba(35, 8, 30, 0.12), 0 2px 6px rgba(0, 0, 0, 0.03);
-  --shadow-lg:     0 20px 48px -14px rgba(35, 8, 30, 0.24);
+  --shadow-sm:     0 4px 14px -3px rgba(124, 45, 18, 0.08);
+  --shadow:        0 12px 32px -10px rgba(124, 45, 18, 0.16), 0 2px 6px rgba(0, 0, 0, 0.03);
+  --shadow-lg:     0 22px 54px -14px rgba(124, 45, 18, 0.26);
   --container:     min(1600px, 96vw);
 }
 
@@ -297,35 +301,38 @@ ul {
   letter-spacing: 0.08em;
 }
 
-/* ---------- Animated Pink Luxury Preloader ---------- */
+/* ---------- Luxury Yellow-Orange Preloader ---------- */
 .pf-preloader {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: linear-gradient(135deg, #FFF5F8 0%, #F8BBD0 55%, #F4A7C5 100%);
+  background: radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.22), transparent 45%),
+              radial-gradient(circle at 80% 80%, rgba(234, 88, 12, 0.18), transparent 45%),
+              linear-gradient(135deg, #FFFDF7 0%, #FEF3C7 52%, #FFEDD5 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 18px;
-  transition: opacity 0.55s ease, visibility 0.55s ease;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pf-preloader.loaded {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transform: scale(1.03);
 }
 
 .pf-preloader-ring {
   position: relative;
-  width: 118px;
-  height: 118px;
+  width: 126px;
+  height: 126px;
   border-radius: 50%;
   background: #FFFFFF;
   display: grid;
   place-items: center;
-  box-shadow: 0 18px 40px rgba(194, 24, 91, 0.22);
+  box-shadow: 0 20px 50px rgba(234, 88, 12, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.9);
 }
 
 .pf-preloader-ring::before,
@@ -334,43 +341,45 @@ ul {
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  border: 3.5px solid transparent;
-  border-top-color: #D81B60;
-  border-right-color: #EC407A;
-  animation: pfSpin 1.15s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
+  padding: 4px;
+  background: conic-gradient(from 0deg, #FDE047, #FBBF24, #F59E0B, #F97316, #EA580C, #C2410C, #F59E0B, #FDE047);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: pfSpin 1.3s cubic-bezier(0.45, 0.15, 0.55, 0.85) infinite;
 }
 
 .pf-preloader-ring::after {
-  inset: -13px;
-  border-top-color: transparent;
-  border-right-color: transparent;
-  border-bottom-color: #F59E0B;
-  border-left-color: #F48FB1;
-  animation-duration: 1.75s;
+  inset: -14px;
+  padding: 2px;
+  opacity: 0.48;
+  animation-duration: 2.2s;
   animation-direction: reverse;
 }
 
 .pf-preloader-ring img {
-  width: 72px;
+  width: 78px;
   height: auto;
   object-fit: contain;
 }
 
 .pf-preloader-text {
   font-family: var(--font-head);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #880E4F;
+  background: linear-gradient(90deg, #7C2D12 0%, #EA580C 50%, #D97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .pf-preloader-sub {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: #AD1457;
+  color: #9A3412;
   margin-top: -10px;
 }
 
@@ -378,13 +387,13 @@ ul {
   to { transform: rotate(360deg); }
 }
 
-/* ---------- Announcement Topbar (Pink Theme) ---------- */
+/* ---------- Announcement Topbar (Saffron Orange & Marigold Gold Theme) ---------- */
 .topbar {
-  background: linear-gradient(90deg, #880E4F 0%, #C2185B 50%, #880E4F 100%);
-  color: #FFF0F5;
+  background: linear-gradient(90deg, #7C2D12 0%, #C2410C 35%, #EA580C 68%, #D97706 100%);
+  color: #FFFDF7;
   font-size: 12.5px;
   letter-spacing: 0.05em;
-  border-bottom: 2px solid #F48FB1;
+  border-bottom: 2px solid #FDE047;
   position: relative;
   z-index: 101;
 }
@@ -416,24 +425,41 @@ ul {
   align-items: center;
 }
 
-/* ---------- Header & Navigation ---------- */
+/* ---------- Premium Glassmorphism Header & Navigation ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
   padding: 10px 0;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: saturate(1.8) blur(18px);
-  -webkit-backdrop-filter: saturate(1.8) blur(18px);
-  border-bottom: 1.5px solid var(--line);
-  box-shadow: 0 4px 20px rgba(43, 16, 36, 0.05);
-  transition: box-shadow 0.3s ease, background 0.3s ease, padding 0.3s ease;
+  background: rgba(255, 252, 249, 0.72);
+  backdrop-filter: saturate(190%) blur(22px);
+  -webkit-backdrop-filter: saturate(190%) blur(22px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 32px rgba(23, 26, 33, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: box-shadow 0.35s ease, background 0.35s ease, padding 0.35s ease;
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--logo-spectrum);
+  opacity: 0.35;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
 }
 
 .site-header.scrolled {
-  padding: 8px 0;
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 12px 32px -10px rgba(35, 8, 30, 0.12), 0 2px 0 var(--gold);
+  padding: 7px 0;
+  background: rgba(255, 252, 249, 0.86);
+  box-shadow: 0 14px 36px -10px rgba(23, 26, 33, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.site-header.scrolled::after {
+  opacity: 0.9;
 }
 
 .nav {
@@ -2263,12 +2289,13 @@ section[id] {
   display: block;
 }
 
-/* ---------- Site Footer (Pradeep Fashion Logo Magenta-Rose Gradient) ---------- */
+/* ---------- Site Footer (Logo Obsidian → Indigo → Magenta Gradient) ---------- */
 .site-footer {
-  background: linear-gradient(135deg, #4A0726 0%, #880E4F 50%, #56082C 100%);
+  background: linear-gradient(135deg, #171A21 0%, #261C47 45%, #7A0C44 100%);
   color: #FCE4EC;
   padding-block: 28px 16px;
-  border-top: 3px solid var(--gold);
+  border-top: 3px solid transparent;
+  border-image: var(--logo-spectrum) 1;
   position: relative;
 }
 
@@ -3210,8 +3237,9 @@ section[id] {
 
 /* ---------- 3D Value Cards & About Photo ---------- */
 .about-photo {
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .about-photo:hover {
@@ -3221,6 +3249,766 @@ section[id] {
 .value:nth-child(1) b { color: var(--magenta); }
 .value:nth-child(2) b { color: var(--teal-dark); }
 .value:nth-child(3) b { color: var(--marigold-dark); }
+
+/* ---------- Premium 3D Tilt Specular Sheen & Smooth Zoom-In ---------- */
+.gallery-item,
+.product-card,
+.silhouette-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.gallery-item::after,
+.product-card::after,
+.silhouette-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(245, 147, 33, 0.08) 38%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 4;
+}
+
+.gallery-item.is-tilting::after,
+.product-card.is-tilting::after,
+.silhouette-card.is-tilting::after {
+  opacity: 1;
+}
+
+.product-card .product-media img,
+.silhouette-card .silhouette-media img,
+.gallery-item img {
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.product-card:hover .product-media img,
+.silhouette-card:hover .silhouette-media img,
+.gallery-item:hover img {
+  transform: scale(1.07);
+}
+
+/* ---------- Floating Decorative Elements (Logo Jewel Accents) ---------- */
+.pf-float-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pf-float-layer > * {
+  position: absolute;
+  will-change: transform;
+}
+
+.pf-float-orb {
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: 0.22;
+}
+
+.pf-float-orb--gold {
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, #F59321, transparent 70%);
+  top: -40px;
+  left: -40px;
+}
+
+.pf-float-orb--teal {
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, #00AEEF, transparent 70%);
+  bottom: -60px;
+  right: -40px;
+}
+
+.pf-float-orb--magenta {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, #D81B60, transparent 70%);
+  top: 20%;
+  right: -70px;
+}
+
+.pf-float-diamond {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(245, 147, 33, 0.42);
+  transform: rotate(45deg);
+  border-radius: 6px;
+  top: 14%;
+  right: 6%;
+  animation: pfGentleFloat 7s ease-in-out infinite;
+}
+
+.pf-float-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(102, 45, 145, 0.26);
+  bottom: 12%;
+  left: 4%;
+  animation: pfGentleFloat 9s ease-in-out infinite reverse;
+}
+
+@keyframes pfGentleFloat {
+  0%, 100% { transform: translateY(0) rotate(45deg); }
+  50% { transform: translateY(-14px) rotate(53deg); }
+}
+
+/* ---------- Glassmorphism Drawer ---------- */
+.drawer {
+  background: rgba(255, 252, 249, 0.88) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+/* ==========================================================================
+   YELLOW & ORANGE SAFFRON-MARIGOLD THEME, HERO BANNERS, REDESIGNED CARDS,
+   CENTERED SECTION ALIGNMENTS, ABOUT ATELIER SHOWCASE & REVIEWS MARQUEE
+   ========================================================================== */
+
+/* 1. Yellow-Orange Theme Overrides Across All Components */
+.pf-marquee {
+  background: linear-gradient(90deg, #7C2D12 0%, #C2410C 28%, #EA580C 52%, #D97706 78%, #7C2D12 100%) !important;
+  border-block: 2px solid #FDE047 !important;
+  color: #FFFDF7 !important;
+}
+
+.pf-marquee-item i {
+  color: #FDE047 !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #F59E0B 0%, #EA580C 60%, #C2410C 100%) !important;
+  border-color: #FDE047 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 26px -6px rgba(234, 88, 12, 0.48) !important;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #EA580C 0%, #C2410C 60%, #9A3412 100%) !important;
+  box-shadow: 0 14px 32px -6px rgba(234, 88, 12, 0.62) !important;
+}
+
+.strip {
+  background: linear-gradient(180deg, #FFFDF7 0%, #FEF3C7 100%) !important;
+  border-block: 1.5px solid rgba(245, 158, 11, 0.35) !important;
+}
+
+.strip-item {
+  border-color: rgba(234, 88, 12, 0.24) !important;
+  background: #FFFFFF !important;
+}
+
+.strip-item:hover {
+  border-color: #EA580C !important;
+  box-shadow: 0 8px 22px rgba(234, 88, 12, 0.16) !important;
+}
+
+.strip-ico {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%) !important;
+  color: #EA580C !important;
+  box-shadow: 0 3px 8px rgba(234, 88, 12, 0.2) !important;
+}
+
+.strip-info strong {
+  color: #271203 !important;
+}
+
+.strip-info span {
+  color: #C2410C !important;
+}
+
+.theme-dark,
+.theme-pink,
+.shapes-hub {
+  background: radial-gradient(circle at 12% 20%, rgba(251, 191, 36, 0.22), transparent 45%),
+              radial-gradient(circle at 88% 82%, rgba(234, 88, 12, 0.14), transparent 45%),
+              linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 48%, #FFEDD5 100%) !important;
+  color: #271203 !important;
+  border-block: 1.5px solid rgba(234, 88, 12, 0.24) !important;
+}
+
+.theme-dark .eyebrow,
+.eyebrow {
+  color: #C2410C !important;
+}
+
+.theme-dark .eyebrow::before,
+.eyebrow::before {
+  background: linear-gradient(90deg, #F59E0B, #EA580C) !important;
+}
+
+.section-title em,
+.theme-dark .section-title em,
+.export.theme-light .section-title em {
+  background: linear-gradient(135deg, #EA580C 0%, #D97706 55%, #B45309 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #EA580C !important;
+}
+
+.link-arrow,
+.theme-dark .link-arrow {
+  color: #C2410C !important;
+}
+
+.link-arrow:hover,
+.theme-dark .link-arrow:hover {
+  color: #271203 !important;
+}
+
+.chip {
+  border-color: rgba(234, 88, 12, 0.3) !important;
+  color: #271203 !important;
+}
+
+.chip:hover {
+  border-color: #EA580C !important;
+  color: #EA580C !important;
+}
+
+.chip.active {
+  background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%) !important;
+  border-color: #C2410C !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px -2px rgba(234, 88, 12, 0.4) !important;
+}
+
+.stat strong,
+.export.theme-light .stat strong {
+  color: #C2410C !important;
+  -webkit-text-fill-color: #C2410C !important;
+}
+
+.export.theme-light .cargo-card .ico {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%) !important;
+  color: #EA580C !important;
+  border-color: rgba(234, 88, 12, 0.3) !important;
+}
+
+.export.theme-light .cargo-card:nth-child(1) { border-top-color: #F59E0B !important; }
+.export.theme-light .cargo-card:nth-child(2) { border-top-color: #EA580C !important; }
+.export.theme-light .cargo-card:nth-child(3) { border-top-color: #D97706 !important; }
+
+.export.theme-light .badges span {
+  background: #FEF3C7 !important;
+  color: #271203 !important;
+  border-color: rgba(234, 88, 12, 0.3) !important;
+}
+
+.cta-band {
+  background: linear-gradient(125deg, #7C2D12 0%, #C2410C 38%, #EA580C 72%, #D97706 100%) !important;
+  border-block: 2px solid #FDE047 !important;
+}
+
+.cta-band p {
+  color: #FEF3C7 !important;
+}
+
+.site-footer {
+  background: linear-gradient(135deg, #271203 0%, #451A03 45%, #7C2D12 100%) !important;
+  color: #FEF3C7 !important;
+  border-top: 3px solid #F59E0B !important;
+  border-image: none !important;
+}
+
+.footer-links a {
+  color: #FDE68A !important;
+}
+
+.footer-links a:hover {
+  color: #FFFFFF !important;
+}
+
+@media (max-width: 900px) {
+  .brand-name {
+    color: #EA580C !important;
+  }
+}
+
+/* 2. Inner Page Hero Banner Images (All Pages: Collections, About, Contact, Gallery) */
+.page-head.page-head--hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(240px, 34vh, 340px);
+  display: flex;
+  align-items: center;
+  background-color: #271203;
+  background-image:
+    linear-gradient(90deg, rgba(39, 18, 3, 0.86) 0%, rgba(69, 26, 3, 0.72) 48%, rgba(39, 18, 3, 0.35) 100%),
+    var(--page-hero-bg, url("../assets/img/banners/hero-collections.jpg"));
+  background-size: cover;
+  background-position: center;
+  border-bottom: 3px solid #F59E0B;
+  overflow: hidden;
+}
+
+.page-head.page-head--hero::after {
+  display: none !important;
+}
+
+.page-head.page-head--hero .container {
+  padding-block: 48px 44px;
+}
+
+.page-head.page-head--hero .crumbs {
+  color: #FDE68A;
+}
+
+.page-head.page-head--hero .crumbs a {
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.page-head.page-head--hero h1 {
+  color: #FFFFFF;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+}
+
+.page-head.page-head--hero h1 em {
+  background: linear-gradient(135deg, #FDE047 0%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-head.page-head--hero p {
+  color: #FEF3C7;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  font-weight: 400;
+}
+
+/* 3. Centered Editorial Alignment for Silhouette, Popular Right Now & Signature Picks */
+.section-head.section-head--center {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 10px !important;
+  margin-bottom: 24px !important;
+}
+
+.section-head.section-head--center > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.section-head.section-head--center .eyebrow {
+  justify-content: center !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(234, 88, 12, 0.28);
+  padding: 4px 14px;
+  border-radius: 999px;
+}
+
+.section-head.section-head--center .eyebrow::before {
+  display: none;
+}
+
+.section-head.section-head--center .link-arrow {
+  background: linear-gradient(135deg, #FFFDF7 0%, #FEF3C7 100%) !important;
+  border: 1.5px solid #F59E0B !important;
+  padding: 6px 18px !important;
+  border-radius: 999px !important;
+  color: #C2410C !important;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.12);
+}
+
+.section-head.section-head--center .link-arrow:hover {
+  background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%) !important;
+  color: #FFFFFF !important;
+  border-color: #EA580C !important;
+}
+
+.section-head.section-head--center .carousel-btns {
+  justify-content: center;
+  margin-top: 4px;
+}
+
+#popular .chips {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+/* 4. Redesigned Cards in "Colorful Collections" (Royal Arch & Golden Medallion Card) */
+.silhouette-card {
+  background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 100%) !important;
+  border-radius: 96px 96px 20px 20px !important;
+  padding: 10px 10px 14px !important;
+  border: 1.5px solid rgba(245, 158, 11, 0.42) !important;
+  box-shadow: 0 12px 30px -10px rgba(180, 83, 9, 0.18), inset 0 0 0 3px rgba(254, 243, 199, 0.7) !important;
+  text-align: center;
+}
+
+.silhouette-card:hover {
+  border-color: #EA580C !important;
+  box-shadow: 0 22px 42px -10px rgba(234, 88, 12, 0.32), inset 0 0 0 3px rgba(253, 224, 71, 0.6) !important;
+}
+
+.silhouette-media {
+  border-radius: 86px 86px 14px 14px !important;
+  background: #FEF3C7 !important;
+  border-bottom: 2px solid #F59E0B;
+}
+
+.silhouette-pill {
+  top: 12px !important;
+  left: 50% !important;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid #FDE047 !important;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35) !important;
+}
+
+.silhouette-info {
+  align-items: center !important;
+  text-align: center !important;
+  padding: 12px 6px 2px !important;
+  background: transparent !important;
+}
+
+.silhouette-info h3 {
+  color: #271203 !important;
+  font-size: 17px !important;
+}
+
+.silhouette-info p {
+  justify-content: center !important;
+  gap: 8px;
+  color: #C2410C !important;
+  background: #FEF3C7;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-top: 6px !important;
+  font-size: 11px !important;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.silhouette-info p i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #EA580C;
+  color: #FFFFFF;
+  display: inline-grid;
+  place-items: center;
+  font-size: 9px;
+}
+
+/* 5. Redesigned Cards in "Popular Right Now" & "Signature Picks" (Saffron Couture Boutique Card) */
+.product-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 100%) !important;
+  border-radius: 20px !important;
+  padding: 9px !important;
+  border: 1.5px solid rgba(245, 158, 11, 0.35) !important;
+  border-top: 4px solid #F59E0B !important;
+  box-shadow: 0 12px 28px -10px rgba(124, 45, 18, 0.14) !important;
+}
+
+.product-card:hover {
+  border-color: #EA580C !important;
+  border-top-color: #EA580C !important;
+  box-shadow: 0 22px 44px -10px rgba(234, 88, 12, 0.28) !important;
+}
+
+.product-media {
+  border-radius: 14px !important;
+  background: #FEF3C7 !important;
+}
+
+.product-tag {
+  background: linear-gradient(135deg, #271203 0%, #7C2D12 100%) !important;
+  color: #FDE047 !important;
+  border: 1px solid #F59E0B !important;
+  font-weight: 700 !important;
+}
+
+.product-info {
+  padding: 12px 10px 8px !important;
+  margin-top: 6px;
+  background: #FFFBEB;
+  border-radius: 12px;
+  border-left: 3.5px solid #EA580C;
+  text-align: left;
+}
+
+.product-info h3 {
+  color: #271203 !important;
+  font-family: var(--font-head);
+  font-size: 17px !important;
+  font-weight: 700 !important;
+}
+
+.product-card:hover .product-info h3 {
+  color: #EA580C !important;
+}
+
+.product-info p {
+  color: #B45309 !important;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.product-info p::after {
+  content: "Enquire →";
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #EA580C;
+  background: #FEF3C7;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 88, 12, 0.28);
+  letter-spacing: 0.04em;
+}
+
+/* 6. Redesigned About Pradeep Fashion Section (Flipped Alignment + 3D Value Cards + Arch Portrait) */
+.about-split.about-split--editorial {
+  grid-template-columns: minmax(0, 6.2fr) minmax(0, 4.8fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.about-photo.about-photo--arch {
+  max-width: 450px;
+}
+
+.about-photo.about-photo--arch img {
+  border-radius: 140px 140px 22px 22px;
+  border: 3px solid #F59E0B;
+  box-shadow: 0 20px 44px -12px rgba(124, 45, 18, 0.28);
+}
+
+.about-photo.about-photo--arch::before {
+  border-radius: 140px 140px 22px 22px;
+  border: 2px dashed #EA580C;
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.45), rgba(255, 237, 213, 0.25));
+  inset: 14px -14px -14px 14px;
+}
+
+.about-photo .badge {
+  background: radial-gradient(circle at 35% 35%, #F59E0B 0%, #C2410C 100%) !important;
+  border: 3px solid #FDE047 !important;
+  box-shadow: 0 12px 28px rgba(194, 65, 12, 0.45) !important;
+}
+
+.values.values--cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.values.values--cards .value {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 14px;
+  background: linear-gradient(180deg, #FFFDF7 0%, #FEF3C7 100%);
+  border: 1.5px solid rgba(245, 158, 11, 0.4);
+  border-top: 3px solid #EA580C;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px -6px rgba(180, 83, 9, 0.12);
+}
+
+.values.values--cards .value b {
+  font-size: 26px;
+  color: #EA580C !important;
+  background: #FFFFFF;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid #F59E0B;
+  box-shadow: 0 4px 10px rgba(234, 88, 12, 0.15);
+}
+
+.values.values--cards .value h3 {
+  font-size: 19px;
+  color: #271203;
+  margin: 0;
+}
+
+.values.values--cards .value p {
+  font-size: 13.5px;
+  color: #78350F;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* 7. Customer Reviews Marquee Section (Replaces Blockquote Section) */
+.reviews-marquee-section {
+  padding-block: 28px;
+  background: radial-gradient(circle at 20% 50%, rgba(251, 191, 36, 0.25), transparent 50%),
+              linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 50%, #FFEDD5 100%);
+  border-block: 2px solid rgba(234, 88, 12, 0.28);
+  overflow: hidden;
+  position: relative;
+}
+
+.reviews-marquee-track-wrap {
+  width: 100%;
+  overflow: hidden;
+  padding-block: 8px 12px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.reviews-marquee-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: pfReviewsScroll 38s linear infinite;
+}
+
+.reviews-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes pfReviewsScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.review-card {
+  width: clamp(280px, 30vw, 350px);
+  flex: 0 0 auto;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(245, 158, 11, 0.45);
+  border-top: 4px solid #EA580C;
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 28px -8px rgba(180, 83, 9, 0.16);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.review-stars {
+  color: #F59E0B;
+  font-size: 14px;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.review-verified {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #C2410C;
+  background: #FEF3C7;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.review-card p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #271203;
+  font-style: italic;
+  margin: 0;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.review-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+  color: #FFFFFF;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.review-author strong {
+  display: block;
+  font-size: 13.5px;
+  color: #271203;
+  line-height: 1.2;
+}
+
+.review-author span {
+  display: block;
+  font-size: 11.5px;
+  color: #9A3412;
+}
+
+/* Responsive Refinements for New Layouts */
+@media (max-width: 900px) {
+  .about-split.about-split--editorial {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .values.values--cards {
+    grid-template-columns: 1fr;
+  }
+  .section-head.section-head--center {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .section-head.section-head--center .section-title {
+    white-space: normal !important;
+    font-size: clamp(22px, 5.8vw, 28px) !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .silhouette-card {
+    border-radius: 64px 64px 14px 14px !important;
+    padding: 7px 7px 10px !important;
+  }
+  .silhouette-media {
+    border-radius: 56px 56px 10px 10px !important;
+  }
+  .product-info p::after {
+    display: none;
+  }
+  .page-head.page-head--hero {
+    min-height: 200px;
+  }
+  .page-head.page-head--hero .container {
+    padding-block: 32px 28px;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
